@@ -209,21 +209,21 @@
 // ---------- Contenu de la semaine (à changer chaque semaine, mot pour mot depuis la fiche) ----------
 // Notation des fiches : syllabes séparées par « - », lettre muette entre crochets.
 const SEMAINE = {
-  titre: 'Semaine 1 bis',
-  minute: 'la mi ro fu sé pa to bi du né vo ga ri lu ma pé so ju fa ni co tu ré mo di sa lé vi po bu'.split(' '),
+  titre: 'Semaine 2',
+  minute: 'ru ko bé ja ti so na vé pu di mo fa zi ga lu ro té ju sac mur bol fil tir par lac dor ki sol ba cal'.split(' '),
   finir: {
-    1: { A: ['pa-pi','do-do','lo-to','vo-lé','ra-té','pa-vé','ri-r[e]','li-r[e]','ta-pé','bo-bo'],
-         B: ['do-ré','pu-ré[e]','fi-lé','di-r[e]','ra-t[e]','da-t[e]','tu-tu','ka-ki','ma-ri','bu-té'] },
-    2: { A: ['ca-ra-f[e]','ré-pa-ré','a-va-lé','pé-ta-l[e]','co-lo-ré','dé-mo-li','vé-ri-té','ga-lo-pé','li-bé-ré','pa-ro-di[e]'],
-         B: ['ma-la-di[e]','do-ra-d[e]','mo-bi-l[e]','fi-gu-r[e]','ra-bo-té','re-ti-ré','dé-fi-lé','ré-ga-lé','ma-ri-é','sa-fa-ri'] },
-    3: { A: ['lac','vol','mal','roc','sur','tor-du','ar-mé','cal-mé','bor-dé','fil-mé'],
-         B: ['bac','bal','pic','tir','or','mor-du','por-té','for-mé','dor-mi','sor-ti'] },
-    4: { A: ['bo-cal','ra-vir','mé-tal','po-lir','ca-far[d]','ca-pi-tal','sa-lir','mo-ral','ri-val','pé-tar[d]'],
-         B: ['ré-gal','nor-mal','ma-jor','té-nor','Mé-dor','a-bo-lir','Da-kar','ba-zar','fa-tal','mu-ral'] },
-    5: { A: ['ri[z]','mo[t]','re-po[s]','ca-po[t]','mu-lo[t]','re-gar[d]','par-ti[e]','cal-m[e]','for-mu-l[e]','co-li[s]'],
-         B: ['a-vi[s]','re-fu[s]','mar-mi-t[e]','bor-du-r[e]','ri-go-l[e]','ta-lu[s]','pi-vo[t]','ga-lo[p]','a-bu[s]','ta-ba[c]'] },
-    6: { A: ['Di-vo','sa-li-v[e]','ar-mu-r[e]','bo-li-d[e]','dé-li-ca[t]','car-go','ko-a-la','ra-pi-di-té','ca-ca-o','ca-ri-ca-tu-r[e]'],
-         B: ['par-ka','ko-ra','pa-vo[t]','co-la','zé-bu','ra-vi-o-li','tu-ba','po-lar','co-lo-ri-é','pi-ca-dor'] }
+    1: { A: ['noir','poil','toi[t]','poi-r[e]','boi-r[e]','pa-roi','ti-roir','ba-voir','par-loir','mi-roir'],
+         B: ['voir','moi[s]','poi[s]','foi[s]','foi-r[e]','a-voir','sa-voir','de-voir','mé-moi-r[e]','vic-toi-r[e]'] },
+    2: { A: ['di-van','vol-can','tur-ban','vo-lan[t]','sul-tan','an-ti-lo-p[e]','pé-li-can','a-na-na[s]','ca-na-pé','sa-va-n[e]'],
+         B: ['ban-di[t]','san-da-l[e]','tan-t[e]','can-di-da[t]','ca-nal','ca-ba-n[e]','vi-an-d[e]','ca-ra-va-n[e]','ba-na-n[e]','fan-fa-r[e]'] },
+    3: { A: ['ven[t]','len[t]','ven-t[e]','pen-t[e]','sen-tir','men-tir','ar-den[t]','me-nu','ta-len[t]','pen-dan[t]'],
+         B: ['ren-du','fen-du','ten-du','ven-du','men-tal','dé-pen-s[e]','ve-nu','te-nu','re-ve-nu','pen-sé'] },
+    4: { A: ['tem-p[e]','sam-ba','mam-ba','tem-po','em-pa-ré','em-pi-lé','rem-par[t]','ram-pan[t]','ra-mé','a-mi-ral'],
+         B: ['em-pi-r[e]','ram-pé','tem-pé-ré','pam-pa','la-ma','lam-ba-da','de-mi','se-mé','Sa-mi-ra','ta-mi[s]'] },
+    5: { A: ['vei-n[e]','pei-né','loi','dé-voi-lé','pan-sé','dan-sé','en-vo-lé','en-tor-s[e]','re-te-nir','ban-dé'],
+         B: ['sei-z[e]','Lei-la','voi-lé','poi-lu','lan-d[e]','en-fi-lé','ten-tan[t]','a-man-d[e]','de-ve-nu','dé-fen-du'] },
+    6: { A: ['boi[s]','voi[t]','san-té','pan-car-t[e]','en-co-r[e]','pen-du-l[e]','dé-te-nu','cam[p]','em-pi-ré','di-a-man[t]'],
+         B: ['ma-noir','an-ti-do-t[e]','ga-lan[t]','sa-van[t]','en-du-ré','pa-ren-té','a-ve-nu[e]','em-po-té','ven-ti-lé','ca-n[e]'] }
   }
 };
 
@@ -238,7 +238,7 @@ function verdictCoup(coup, justes) {
 function regle(seance, liste, score) {
   if (score >= 8) {
     if (seance < 6) return { seance: seance + 1, liste: 'A', fini: false, msg: `Séance ${seance + 1}, liste A.` };
-    return { seance, liste, fini: true, msg: 'La semaine est finie. Envoie le bilan au robot Jarvis pour préparer la semaine 2.' };
+    return { seance, liste, fini: true, msg: 'La semaine est finie. Envoie le bilan au robot Jarvis pour préparer la suivante.' };
   }
   if (liste === 'A') return { seance, liste: 'B', fini: false, msg: `La même séance ${seance}, avec la liste B. C'est normal, ce n'est pas un échec.` };
   return { seance, liste: 'B', fini: false, msg: 'Moins de 8 avec la liste B : envoie le bilan au robot Jarvis avant de continuer.' };
@@ -252,6 +252,15 @@ function relire(carton, juste, jour) {
   return c;
 }
 const plain = w => w.replace(/[-\[\]]/g, '');
+// Nouvelle semaine : on repart à la séance 1, liste A ; la boîte et les mots gagnés restent
+function changerSemaine(etat, titre) {
+  if (etat.semaine === titre) return { etat, change: false };
+  const e = { ...etat, semaine: titre };
+  if (etat.regle) { e.seance = 1; e.liste = 'A'; e.fini = false; }
+  return { etat: e, change: !!etat.regle };
+}
+// Minutes et contrôles de la semaine affichée ; une entrée sans semaine vient de la semaine 1 bis
+const deLaSemaine = (liste, titre) => liste.filter(x => (x.semaine || 'Semaine 1 bis') === titre);
 
 // ---------- Telegram ----------
 const tg = window.Telegram && window.Telegram.WebApp;
@@ -316,6 +325,8 @@ const vide = () => ({ regle: false, seance: 1, liste: 'A', fini: false, minutes:
 function load() { try { return Object.assign(vide(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return vide(); } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let S = load();
+const nouvelle = changerSemaine(S, SEMAINE.titre);
+S = nouvelle.etat; save();
 
 function ajouterBoite(w) {
   const p = plain(w).toLowerCase();
@@ -338,14 +349,15 @@ function renderHome() {
   $('#h-where').textContent = S.fini
     ? `${SEMAINE.titre} finie. Envoie le bilan au robot Jarvis.`
     : `${SEMAINE.titre}, séance ${S.seance}, liste ${S.liste}`;
-  const mJour = S.minutes.filter(m => m.d === t);
-  const rec = S.minutes.reduce((a, m) => Math.max(a, m.n), 0);
+  const mins = deLaSemaine(S.minutes, SEMAINE.titre);
+  const mJour = mins.filter(m => m.d === t);
+  const rec = mins.reduce((a, m) => Math.max(a, m.n), 0);
   $('#d-minute').textContent = (mJour.length ? `Faite aujourd'hui : ${mJour[mJour.length - 1].n} justes. ` : '') + (rec ? `Record : ${rec}` : '30 syllabes, 1 minute au chronomètre');
   $('#t-minute').classList.toggle('done', mJour.length > 0);
   const aRevoir = S.boite.filter(c => c.vu !== t).length;
   $('#d-boite').textContent = S.boite.length === 0 ? 'Vide pour l\'instant' : `${S.boite.length} mot(s), ${aRevoir} à relire aujourd'hui`;
   $('#t-boite').classList.toggle('done', S.boite.length > 0 && aRevoir === 0);
-  const cJour = S.controles.filter(c => c.d === t);
+  const cJour = deLaSemaine(S.controles, SEMAINE.titre).filter(c => c.d === t);
   $('#d-finir').textContent = cJour.length ? `Fait aujourd'hui : ${cJour[cJour.length - 1].score}/10` : (S.fini ? 'Semaine finie' : `Séance ${S.seance}, liste ${S.liste}, seule et sans aide`);
   $('#t-finir').classList.toggle('done', cJour.length > 0);
 }
@@ -397,13 +409,14 @@ function minuteEnd() {
   const coup = run.taps.filter(t => t.k === 'coup').length;
   const lent = run.taps.filter(t => t.k === 'lent').length;
   const rates = [...new Set(run.taps.filter(t => t.k === 'rate').map(t => t.s))];
-  const ancien = S.minutes.reduce((a, m) => Math.max(a, m.n), 0);
+  const avantCetteMinute = deLaSemaine(S.minutes, SEMAINE.titre);
+  const ancien = avantCetteMinute.reduce((a, m) => Math.max(a, m.n), 0);
   const n = coup + lent;
-  S.minutes.push({ d: jour(), seance: S.seance, n, coup, lent, rates });
+  S.minutes.push({ d: jour(), semaine: SEMAINE.titre, seance: S.seance, n, coup, lent, rates });
   save();
   $('#m-run').hidden = true; $('#m-end').hidden = false;
   $('#m-justes').textContent = n;
-  $('#m-record').textContent = S.minutes.length === 1 ? 'Première minute : c\'est son record à battre.' : (n > ancien ? `Nouveau record ! (avant : ${ancien})` : `Record : ${ancien}`);
+  $('#m-record').textContent = avantCetteMinute.length === 0 ? 'Première minute : c\'est son record à battre.' : (n > ancien ? `Nouveau record ! (avant : ${ancien})` : `Record : ${ancien}`);
   const v = verdictCoup(coup, n);
   $('#m-coup').textContent = v === 'un peu' ? 'Un peu' : v === 'oui' ? 'Oui' : 'Non';
   $('#m-coup-d').textContent = `${coup} d'un coup, ${lent} lettre par lettre`;
@@ -493,7 +506,7 @@ function finirEnd(mots, res) {
   const rates = mots.filter((m, i) => !res[i]);
   const avant = { seance: S.seance, liste: S.liste };
   const r = regle(S.seance, S.liste, score);
-  S.controles.push({ d: jour(), seance: avant.seance, liste: avant.liste, score, rates });
+  S.controles.push({ d: jour(), semaine: SEMAINE.titre, seance: avant.seance, liste: avant.liste, score, rates });
   rates.forEach(ajouterBoite);
   S.seance = r.seance; S.liste = r.liste; S.fini = r.fini;
   save(); haptic(score >= 8 ? 'fin' : 'ko');
@@ -508,11 +521,12 @@ function finirEnd(mots, res) {
 // ----- Le bilan -----
 function bilanTexte() {
   const lignes = [`Lecture, ${SEMAINE.titre.toLowerCase()} : bilan du ${jj(jour())}`];
-  const jours = [...new Set([...S.minutes.map(m => m.d), ...S.controles.map(c => c.d)])].sort();
+  const M = deLaSemaine(S.minutes, SEMAINE.titre), C = deLaSemaine(S.controles, SEMAINE.titre);
+  const jours = [...new Set([...M.map(m => m.d), ...C.map(c => c.d)])].sort();
   for (const d of jours) {
     const parts = [];
-    S.minutes.filter(m => m.d === d).forEach(m => parts.push(`minute ${m.n} justes (${m.coup} d'un coup, ${m.lent} lettre par lettre : ${verdictCoup(m.coup, m.n)})` + (m.rates.length ? `, syllabes ratées : ${m.rates.join(' ')}` : '')));
-    S.controles.filter(c => c.d === d).forEach(c => parts.push(`pour finir séance ${c.seance} liste ${c.liste} : ${c.score}/10` + (c.rates.length ? `, ratés : ${c.rates.map(plain).join(', ')}` : '')));
+    M.filter(m => m.d === d).forEach(m => parts.push(`minute ${m.n} justes (${m.coup} d'un coup, ${m.lent} lettre par lettre : ${verdictCoup(m.coup, m.n)})` + (m.rates.length ? `, syllabes ratées : ${m.rates.join(' ')}` : '')));
+    C.filter(c => c.d === d).forEach(c => parts.push(`pour finir séance ${c.seance} liste ${c.liste} : ${c.score}/10` + (c.rates.length ? `, ratés : ${c.rates.map(plain).join(', ')}` : '')));
     lignes.push(`- ${jj(d)} : ${parts.join(' ; ')}`);
   }
   lignes.push(`Boîte : ${S.boite.length} mot(s)` + (S.boite.length ? ` (${S.boite.map(c => plain(c.mot) + ' ' + c.traits + '/3').join(', ')})` : '') + `. Gagnés : ${S.gagnes.length}` + (S.gagnes.length ? ` (${S.gagnes.map(g => plain(g.mot)).join(', ')})` : '') + '.');
@@ -521,14 +535,15 @@ function bilanTexte() {
 }
 function bilan() {
   $('#bi-where').textContent = S.fini ? `${SEMAINE.titre} finie` : `${SEMAINE.titre}, séance ${S.seance}, liste ${S.liste}`;
-  const last = S.minutes.slice(-10);
+  const M = deLaSemaine(S.minutes, SEMAINE.titre), C = deLaSemaine(S.controles, SEMAINE.titre);
+  const last = M.slice(-10);
   const max = Math.max(30, ...last.map(m => m.n));
   $('#bi-chart').innerHTML = last.length === 0 ? '<p class="sub">Pas encore de minute.</p>' :
     last.map(m => `<div class="col"><span>${m.n}</span><b style="height:${Math.max(4, Math.round(m.n / max * 90))}%"></b>${jj(m.d)}</div>`).join('');
-  const jours = [...new Set([...S.minutes.map(m => m.d), ...S.controles.map(c => c.d)])].sort().reverse();
+  const jours = [...new Set([...M.map(m => m.d), ...C.map(c => c.d)])].sort().reverse();
   $('#bi-days').innerHTML = jours.length === 0 ? '<p class="sub">Rien encore.</p>' : jours.map(d => {
-    const ms = S.minutes.filter(m => m.d === d).map(m => `Minute : ${m.n} justes, d'un coup : ${verdictCoup(m.coup, m.n)}`);
-    const cs = S.controles.filter(c => c.d === d).map(c => `Pour finir (séance ${c.seance}, ${c.liste}) : ${c.score}/10` + (c.rates.length ? `, ratés : ${c.rates.map(plain).join(', ')}` : ''));
+    const ms = M.filter(m => m.d === d).map(m => `Minute : ${m.n} justes, d'un coup : ${verdictCoup(m.coup, m.n)}`);
+    const cs = C.filter(c => c.d === d).map(c => `Pour finir (séance ${c.seance}, ${c.liste}) : ${c.score}/10` + (c.rates.length ? `, ratés : ${c.rates.map(plain).join(', ')}` : ''));
     return `<div class="day"><b>${jj(d)}</b><small>${esc([...ms, ...cs].join(' · '))}</small></div>`;
   }).join('');
   $('#bi-share').hidden = !inTg;
@@ -553,7 +568,8 @@ function reglages() {
 twoTaps($('#r-clear'), 'Tout effacer', () => { S = vide(); save(); toast('Tout est effacé.'); reglages(); });
 
 // ---------- Démarrage : au premier usage, on dit où elle en est ----------
-if (!S.regle) reglages(); else home();
+if (!S.regle) reglages();
+else { home(); if (nouvelle.change) toast(`${SEMAINE.titre} : on repart à la séance 1, liste A. La boîte à mots est gardée.`); }
 </script>
 </body>
 </html>
